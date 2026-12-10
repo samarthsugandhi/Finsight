@@ -3,4 +3,7 @@ node_modules/
 .next/
 dist/
 build/
-.DS_Store
+.DS_Storebackend/models/
+
+# Local models
+models/
