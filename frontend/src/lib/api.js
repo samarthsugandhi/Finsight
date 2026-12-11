@@ -1,3 +1,12 @@
+/**
+ * FinSight API Client
+ * -------------------
+ * Centralized HTTP client with:
+ * - Access token + Refresh token support
+ * - Automatic silent token refresh on 401
+ * - De-duplicated refresh requests
+ */
+
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001/api";
 
 function getToken() {
@@ -10,19 +19,30 @@ function getRefreshToken() {
   return window.localStorage.getItem("finsight_refresh_token");
 }
 
+/**
+ * Sets or clears authentication tokens.
+ * - setToken(accessToken, refreshToken) → stores both
+ * - setToken(null) → clears both (logout)
+ * - setToken(newAccessToken) → updates only access token (after refresh)
+ */
 export function setToken(token, refreshToken) {
   if (typeof window === "undefined") return;
-  if (token) window.localStorage.setItem("finsight_token", token);
-  else window.localStorage.removeItem("finsight_token");
 
-  // refreshToken is optional here so setToken(null) (logout) clears both,
-  // while a silent-refresh call can update just the access token.
+  if (token) {
+    window.localStorage.setItem("finsight_token", token);
+  } else {
+    window.localStorage.removeItem("finsight_token");
+  }
+
+  // Only touch the refresh token when a value is explicitly provided
   if (refreshToken !== undefined) {
-    if (refreshToken) window.localStorage.setItem("finsight_refresh_token", refreshToken);
-    else window.localStorage.removeItem("finsight_refresh_token");
+    if (refreshToken) {
+      window.localStorage.setItem("finsight_refresh_token", refreshToken);
+    } else {
+      window.localStorage.removeItem("finsight_refresh_token");
+    }
   }
 }
-
 let refreshInFlight = null;
 
 /** Exchanges the stored refresh token for a new access token. De-duplicates
