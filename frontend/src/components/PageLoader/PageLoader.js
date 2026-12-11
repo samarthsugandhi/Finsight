@@ -1,5 +1,18 @@
 "use client";
-
+/**
+ * PageLoader
+ * ----------
+ * Full-screen branded loading experience shown when the dashboard
+ * is first loading data.
+ *
+ * Features:
+ * - GSAP-powered animation
+ * - Progress counter
+ * - Smooth clip-path transitions
+ * - Calls onComplete when the animation finishes
+ *
+ * Owned by Team Member 1 (Core UI + Loading experience)
+ */
 import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import CustomEase from "gsap/CustomEase";
@@ -17,7 +30,10 @@ export default function PageLoader({ active, onComplete }) {
   const videoRef = useRef(null);
   const lineRef = useRef(null);
 
-  const statusText = useMemo(() => (counter < 100 ? "Loading FinSight dashboard..." : "Ready"), [counter]);
+  const statusText = useMemo(
+    () => (counter < 100 ? "Loading FinSight dashboard..." : "Ready"),
+    [counter]
+  );
 
   useEffect(() => {
     if (!active) {
