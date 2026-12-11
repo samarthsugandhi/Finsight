@@ -99,9 +99,9 @@ export function Input({ label, error, className = "", id, ...props }) {
   const inputMotion = prefersReducedMotion
     ? {}
     : {
-        x: invalid ? [0, -5, 5, -4, 4, 0] : 0,
-        transition: { type: "spring", stiffness: 500, damping: 30 },
-      };
+      x: invalid ? [0, -5, 5, -4, 4, 0] : 0,
+      transition: { type: "spring", stiffness: 500, damping: 30 },
+    };
 
   return (
     <motion.label className="block" htmlFor={id} animate={inputMotion}>
@@ -117,11 +117,11 @@ export function Input({ label, error, className = "", id, ...props }) {
           prefersReducedMotion
             ? undefined
             : {
-                borderColor: active ? "var(--color-horizon)" : "var(--color-line)",
-                boxShadow: active
-                  ? "0 0 0 4px rgba(226, 163, 61, 0.18)"
-                  : "0 0 0 0 rgba(226, 163, 61, 0)",
-              }
+              borderColor: active ? "var(--color-horizon)" : "var(--color-line)",
+              boxShadow: active
+                ? "0 0 0 4px rgba(226, 163, 61, 0.18)"
+                : "0 0 0 0 rgba(226, 163, 61, 0)",
+            }
         }
         transition={{ type: "spring", stiffness: 420, damping: 32 }}
         style={{ borderColor: "var(--color-line)" }}
@@ -178,7 +178,12 @@ export function Card({ children, className = "", layoutId, ...props }) {
     </motion.div>
   );
 }
-
+/**
+ * StatCard
+ * --------
+ * Primary metric card used on the dashboard.
+ * Supports animated values, accents, and secondary sub-values.
+ */
 export function StatCard({ label, value, kind = "number", decimals = 0, accent = false, sub, subValue, subKind = "number", subDecimals = 0, suffix = "", subSuffix = "", valueClassName = "" }) {
   return (
     <Card>
@@ -216,7 +221,12 @@ export function PageHeader({ title, description, action, className = "" }) {
   );
 }
 
-/** Consistent empty-state placeholder for lists/tables with no data yet. */
+/**
+ * EmptyState
+ * ----------
+ * Shown when a section has no data yet.
+ * Used across dashboard modules for consistent empty experiences.
+ */
 export function EmptyState({ title = "Nothing here yet", description, action, className = "" }) {
   return (
     <div className={`flex flex-col items-center justify-center rounded-xl border border-dashed border-line px-6 py-12 text-center ${className}`}>
@@ -227,7 +237,12 @@ export function EmptyState({ title = "Nothing here yet", description, action, cl
   );
 }
 
-/** Consistent inline error banner, used for failed loads/mutations across pages. */
+/**
+ * ErrorState
+ * ----------
+ * Displays a user-friendly error message with an optional retry action.
+ * Used for failed API calls and recoverable errors.
+ */
 export function ErrorState({ message, onRetry, className = "" }) {
   if (!message) return null;
   return (
@@ -242,7 +257,12 @@ export function ErrorState({ message, onRetry, className = "" }) {
   );
 }
 
-/** Simple pulsing skeleton block, composable for page-level loading states. */
+/**
+ * LoadingBlock
+ * ------------
+ * Simple reusable loading placeholder.
+ * Prefer skeleton loaders for better perceived performance when possible.
+ */
 export function LoadingBlock({ className = "" }) {
   return <div className={`animate-pulse rounded-xl bg-ink/5 ${className}`} />;
 }
