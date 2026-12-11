@@ -1,5 +1,16 @@
 "use client";
 
+/**
+ * AuthContext
+ * -----------
+ * Provides authentication state and methods across the application.
+ * Handles:
+ * - Initial user loading from stored token
+ * - Login / Signup
+ * - Logout
+ * - Token management via the API client
+ */
+
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { api, setToken } from "@/lib/api";
