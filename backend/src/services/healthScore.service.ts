@@ -1,10 +1,27 @@
-// Core Algorithm: Evaluates savings rate, budget adherence, and goal progress to derive a score out of 100.
+/**
+ * Health Score Service
+ * --------------------
+ * Calculates a user's overall Financial Health Score (0–100)
+ * based on multiple weighted factors:
+ * - Savings Rate
+ * - Budget Discipline
+ * - Investment Diversification
+ * - Emergency Fund Coverage
+ * - Debt Ratio
+ *
+ * Owned by Team Member 3
+ */
+
 import { prisma } from "@/database/prisma";
 import { computeHealthScore } from "@/utils/healthScore";
 import { detectSpendingAnomalies } from "@/utils/spendingAnomaly";
 import { portfolioService } from "@/services/portfolio.service";
 
 export const healthScoreService = {
+  /**
+   * Computes the financial health score for a given user.
+   * Supports monthly, yearly, and all-time periods.
+   */
   async compute(userId: number, filters: { period?: string; month?: number; year?: number } = {}) {
     const { period, month, year } = filters;
     const now = new Date();

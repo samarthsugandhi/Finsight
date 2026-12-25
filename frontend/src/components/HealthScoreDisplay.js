@@ -1,5 +1,18 @@
 "use client";
 
+/**
+ * HealthScoreDisplay
+ * ------------------
+ * Visual components for displaying the Financial Health Score.
+ *
+ * Exports:
+ * - HealthGauge      → Circular score visualization
+ * - HealthBreakdown  → Detailed factor breakdown
+ * - BREAKDOWN_*      → Shared labels, order and weights
+ *
+ * Owned by Team Member 3
+ */
+
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui";
 
