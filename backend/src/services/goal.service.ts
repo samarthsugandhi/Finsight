@@ -1,4 +1,19 @@
-// Validates savings target dates and fund allocation
+/**
+ * Goal Service
+ * ------------
+ * Manages Savings Goals and Goal Contributions.
+ *
+ * Key Design Principles:
+ * - A goal's saved amount is NEVER stored directly.
+ *   It is always calculated as SUM(GoalContribution.amount).
+ * - The Transaction table remains the single source of truth for money movement.
+ * - Available (unallocated) savings is computed live:
+ *   totalSavings - totalAllocated
+ * - All monetary calculations use Prisma.Decimal to avoid floating-point errors.
+ *
+ * Owned by Team Member 3
+ */
+
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/database/prisma";
 import { AppError } from "@/middlewares/error.middleware";
@@ -9,33 +24,9 @@ const { Decimal } = Prisma;
 const ZERO = new Decimal(0);
 
 /**
- * Savings & goal-allocation model
- * ---------------------------------
- * A goal's saved amount is NEVER stored directly — it is always
- * SUM(GoalContribution.amount) for that goal. This keeps the Transaction
- * table as the single source of truth for money in/out, and GoalContribution
- * as the single source of truth for how that money has been earmarked.
- *
- * Available (unallocated) savings = all-time (income - expense) minus
- * all-time SUM(GoalContribution.amount) across every goal the user has.
- * This is recomputed fresh on every read — nothing is reset monthly, and
- * unallocated savings naturally carries forward across months because it's
- * just a live difference of two running totals.
- *
- * All monetary math below is done with Prisma.Decimal (decimal.js under the
- * hood) rather than plain JS numbers, to avoid floating-point rounding
- * error accumulating across sums/divisions. Values are only converted to
- * Number at the very edge of each function, right before they're returned
- * to a controller/API response.
- *
- * Shortfall handling: if expenses recorded after money was already
- * allocated to goals eat into total savings, totalAllocated can end up
- * exceeding totalSavings. availableSavings is floored at 0 in that case
- * (never negative) and the shortfall is surfaced as a separate, explicit
- * warning — existing GoalContribution rows are never deleted, reduced, or
- * moved to "fix" this. That's a decision for the user, not the system.
+ * Computes how much savings is still available to allocate to goals.
+ * Returns both the raw (possibly negative) value and the display-safe (floored at 0) value.
  */
-
 async function computeAvailableSavings(userId: number) {
   const [{ savings }, allocatedAgg] = await Promise.all([
     transactionService.totalSavings(userId),
