@@ -1,5 +1,19 @@
-// AnalyticsPage.js
 "use client";
+
+/**
+ * Analytics Page
+ * --------------
+ * Provides visual insights into the user's financial data.
+ *
+ * Features:
+ * - Income vs Expense trends
+ * - Category-wise spending breakdown (Pie chart)
+ * - Monthly comparison (Bar / Line charts)
+ * - Period filtering (Month / Year / All-time)
+ *
+ * Uses Recharts for data visualization.
+ * Owned by Team Member 3
+ */
 
 import { useCallback, useEffect, useState } from "react";
 import {
