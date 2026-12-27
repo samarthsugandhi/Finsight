@@ -1,5 +1,17 @@
 "use client";
 
+/**
+ * Portfolio Page
+ * --------------
+ * Displays the user's investment holdings with:
+ * - Asset allocation pie chart
+ * - Performance area chart
+ * - Individual holding cards with live/manual pricing
+ * - Transaction history per holding
+ *
+ * Owned by Team Member 4 (Portfolio + Market Data + FinAI)
+ */
+
 import { useEffect, useState } from "react";
 import { PageHeader, Card, Button, Input, Select, EmptyState, ErrorState, StatCard } from "@/components/ui";
 import { useFinance } from "@/context/FinanceContext";
@@ -18,8 +30,8 @@ const HOLDING_TYPES = [
 
 const PRICE_SOURCE_LABEL = {
   LIVE: "● Live market data",
-  MANUAL: "◐ Manually priced",
-  FIXED_DEPOSIT: "◆ Fixed Deposit",
+  MANUAL: "● Manually priced",
+  FIXED_DEPOSIT: "● Fixed Deposit",
   UNAVAILABLE: "○ Price unavailable — showing invested amount only",
 };
 
